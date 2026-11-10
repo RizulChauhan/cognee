@@ -68,6 +68,8 @@ def _resolve_llm_models(args: argparse.Namespace, parser: argparse.ArgumentParse
         return
     from cognee.infrastructure.llm.config import get_llm_config
 
+import utils.transport
+import utils.session
     configured = get_llm_config().llm_model
     if not configured:
         parser.error("no --llm-models given and no LLM_MODEL configured in .env")
